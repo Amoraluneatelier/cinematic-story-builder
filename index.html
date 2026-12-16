@@ -86,6 +86,7 @@
     <button type="button" id="mode-signature" class="mode-btn">Browse Signature Prompts</button>
     <button type="button" id="mode-assistant" class="mode-btn">Creative Assistant</button>
     <a id="mode-guide" class="mode-btn" href="guide.html" target="_blank" rel="noopener">Starter Guide</a>
+    <button type="button" id="mode-share" class="mode-btn">Share &amp; Earn 50%</button>
   </div>
 
   <div id="generator-section">
@@ -250,6 +251,33 @@
     </details>
 
     <div class="make-it-yours"><b>Good to know</b>The Creative Assistant runs in your own ChatGPT account. Free-account usage limits may apply. It helps develop story ideas; Cinematic Studio creates the cinematic production prompt.</div>
+  </div>
+
+  <div id="share-section" style="display:none;">
+    <div class="ca-title">Share &amp; Earn</div>
+    <div class="ca-by">By Amora Lune Atelier</div>
+    <p class="ca-lead">Earn 50% commission.</p>
+    <p class="ca-sub">Love Cinematic Studio? Share it with your audience and earn 50% commission on qualifying sales!</p>
+
+    <div class="ca-h">How to get started</div>
+    <ol class="ca-steps">
+      <li>Log in to your Beacons account.</li>
+      <li>Go to your Store and select <b>Add Product</b>.</li>
+      <li>Choose <b>External Link</b>.</li>
+      <li>Copy and paste our official Cinematic Studio 50% Affiliate Link (below).</li>
+      <li>Add Cinematic Studio to your Beacons Store Block.</li>
+      <li>Share your Beacons page with your audience!</li>
+    </ol>
+
+    <div class="ca-h">Your affiliate link</div>
+    <textarea id="share-link" readonly style="min-height:90px; font-size:.78rem;">https://shop.beacons.ai/itsamoralune/1648276e-03e7-47f8-aa68-0d78212b5811?affiliateLinkId=bd60f7c1-f6e7-4559-830f-dd5fa1f4c749</textarea>
+    <div class="ca-actions"><button type="button" class="copy-btn" id="share-copy">Copy affiliate link</button></div>
+    <div class="ca-msg" id="share-msg" role="status"></div>
+
+    <div class="ca-h">How do you get paid?</div>
+    <p class="ca-sub">Beacons tracks qualifying affiliate purchases. Once your earnings are available, visit <b>Payouts &rarr; Cash Out</b> to withdraw your commission.</p>
+
+    <div class="make-it-yours"><b>Important</b>Use the official affiliate link above, not the regular Cinematic Studio website or Payhip link. Always disclose your affiliate relationship when promoting. Only share what is true: no promises about views, followers or income.</div>
   </div>
 </div>
 
@@ -906,13 +934,15 @@ window.addEventListener('DOMContentLoaded', () => {
 const generateBtn = document.getElementById('mode-generate');
 const signatureBtn = document.getElementById('mode-signature');
 const assistantBtn = document.getElementById('mode-assistant');
+const shareBtn = document.getElementById('mode-share');
 const generatorSection = document.getElementById('generator-section');
 const signatureSection = document.getElementById('signature-section');
 const assistantSection = document.getElementById('assistant-section');
+const shareSection = document.getElementById('share-section');
 
 function activateMode(active) {
-  [generateBtn, signatureBtn, assistantBtn].forEach(b => b.classList.remove('active'));
-  [generatorSection, signatureSection, assistantSection].forEach(s => s.style.display = 'none');
+  [generateBtn, signatureBtn, assistantBtn, shareBtn].forEach(b => b.classList.remove('active'));
+  [generatorSection, signatureSection, assistantSection, shareSection].forEach(s => s.style.display = 'none');
   active.btn.classList.add('active');
   active.section.style.display = 'block';
 }
@@ -920,6 +950,26 @@ function activateMode(active) {
 generateBtn.addEventListener('click', () => activateMode({ btn: generateBtn, section: generatorSection }));
 signatureBtn.addEventListener('click', () => activateMode({ btn: signatureBtn, section: signatureSection }));
 assistantBtn.addEventListener('click', () => activateMode({ btn: assistantBtn, section: assistantSection }));
+shareBtn.addEventListener('click', () => activateMode({ btn: shareBtn, section: shareSection }));
+
+// Share & Earn: copy the official affiliate link (success only after the clipboard accepts it).
+document.getElementById('share-copy').addEventListener('click', async () => {
+  const btn = document.getElementById('share-copy');
+  const msg = document.getElementById('share-msg');
+  const box = document.getElementById('share-link');
+  try {
+    if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error('Clipboard not available');
+    await navigator.clipboard.writeText(box.value);
+    btn.textContent = 'Copied!';
+    msg.textContent = 'Copied. Paste it as an External Link in your Beacons store.';
+    setTimeout(() => { btn.textContent = 'Copy affiliate link'; }, 2500);
+  } catch (e) {
+    btn.textContent = 'Copy affiliate link';
+    msg.textContent = 'We could not copy automatically. The link is selected. Copy it yourself.';
+    box.focus();
+    box.select();
+  }
+});
 
 // Creative Assistant: copies the approved master instructions (nothing else) for the customer's own ChatGPT.
 const CREATIVE_ASSISTANT_TEXT = document.getElementById('ca-master').textContent.trim();
@@ -978,4 +1028,3 @@ if (prompts.length > 0) showSignaturePrompt(0);
 </script>
 </body>
 </html>
-

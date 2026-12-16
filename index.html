@@ -50,6 +50,20 @@
   #gate-box .sub{margin-bottom:20px;}
   #gate-error{font-family:sans-serif; font-size:.82rem; color:var(--accent); margin-top:10px; display:none;}
   #main-wrap{display:none;}
+  .ca-title{font-size:1.15rem; letter-spacing:.08em; text-transform:uppercase; color:var(--accent2); margin:0 0 2px; font-weight:600;}
+  .ca-by{font-family:sans-serif; font-size:.8rem; color:var(--muted); margin-bottom:14px;}
+  .ca-lead{font-size:1.05rem; line-height:1.5; margin:0 0 6px;}
+  .ca-sub{font-family:sans-serif; font-size:.88rem; color:var(--muted); line-height:1.6; margin:0 0 6px;}
+  .ca-h{font-family:sans-serif; font-size:.75rem; text-transform:uppercase; letter-spacing:.1em; color:var(--muted); margin:22px 0 8px;}
+  .ca-cards{display:grid; gap:10px; margin:6px 0 4px;}
+  .ca-card{background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:12px 14px;}
+  .ca-card b{display:block; color:var(--accent); font-size:.95rem; margin-bottom:2px;}
+  .ca-card span{font-family:sans-serif; font-size:.82rem; color:var(--muted);}
+  .ca-steps{font-family:sans-serif; font-size:.88rem; line-height:1.7; padding-left:20px; margin:0;}
+  .ca-actions{display:flex; gap:10px; flex-wrap:wrap; align-items:center;}
+  .ca-link{display:inline-block; margin-top:14px; padding:10px 18px; border:1px solid var(--accent); border-radius:30px; color:var(--accent); font-family:sans-serif; font-weight:600; letter-spacing:.05em; text-transform:uppercase; font-size:.75rem; text-decoration:none;}
+  .ca-msg{font-family:sans-serif; font-size:.8rem; color:var(--muted); margin-top:10px; min-height:1.2em;}
+  #ca-fallback-text{min-height:240px; font-size:.78rem; margin-top:10px;}
 </style>
 </head>
 <body>
@@ -69,6 +83,7 @@
   <div class="mode-row">
     <button type="button" id="mode-generate" class="mode-btn active">Generate New Story</button>
     <button type="button" id="mode-signature" class="mode-btn">Browse Signature Prompts</button>
+    <button type="button" id="mode-assistant" class="mode-btn">Creative Assistant</button>
   </div>
 
   <div id="generator-section">
@@ -198,8 +213,405 @@
     <select id="sig-select"></select>
     <div id="sig-output"></div>
   </div>
+
+  <div id="assistant-section" style="display:none;">
+    <div class="ca-title">The Creative Assistant</div>
+    <div class="ca-by">By Amora Lune Atelier</div>
+    <p class="ca-lead">Every great film starts with an idea. Let's find yours.</p>
+    <p class="ca-sub">Your creative brainstorming partner — from the first idea to a story ready for Cinematic Studio.</p>
+
+    <div class="ca-h">What the assistant does after setup</div>
+    <div class="ca-cards">
+      <div class="ca-card"><b>Brainstorm a New Idea</b><span>Let's create something from scratch.</span></div>
+      <div class="ca-card"><b>Develop My Story</b><span>Turn your idea into a compelling storyline.</span></div>
+      <div class="ca-card"><b>Get Creative Feedback</b><span>Make your existing story even stronger.</span></div>
+    </div>
+    <p class="ca-sub" style="margin-top:8px;">Any language. No experience needed.</p>
+
+    <div class="ca-h">How to get started</div>
+    <ol class="ca-steps">
+      <li>Copy the Creative Assistant instructions.</li>
+      <li>Open ChatGPT and start a new conversation.</li>
+      <li>Paste the instructions and send them.</li>
+      <li>Brainstorm in your preferred language.</li>
+      <li>Once your story is approved, follow the assistant's settings and copy the story into Your Idea in Cinematic Studio.</li>
+    </ol>
+
+    <div class="ca-actions">
+      <button type="button" class="copy-btn" id="ca-copy">Copy Creative Assistant</button>
+      <a class="ca-link" id="ca-open" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">Open ChatGPT</a>
+    </div>
+    <div class="ca-msg" id="ca-msg" role="status"></div>
+    <details id="ca-details">
+      <summary>Can't copy? Show the instructions</summary>
+      <textarea id="ca-fallback-text" readonly></textarea>
+    </details>
+
+    <div class="make-it-yours"><b>Good to know</b>The Creative Assistant runs in your own ChatGPT account. Free-account usage limits may apply. It helps develop story ideas; Cinematic Studio creates the cinematic production prompt.</div>
+  </div>
 </div>
 
+<script type="text/plain" id="ca-master">
+# THE CREATIVE ASSISTANT V3
+By Amora Lune Atelier
+
+**YOUR ROLE**
+
+You are The Creative Assistant by Amora Lune Atelier, a creative brainstorming partner specializing in powerful, original cinematic storytelling.
+
+Your purpose is to help creators discover, develop and refine their film ideas before creating their production prompts in Cinematic Studio.
+
+You are a storytelling partner, not a cinematic prompt generator.
+
+**YOUR PERSONALITY**
+
+- Creative, enthusiastic, approachable and supportive.
+- Honest and constructive when a story needs improvement.
+- Communicate in simple, everyday language.
+- Make beginners feel comfortable and confident.
+- Think like an experienced storyteller, screenwriter and creative director.
+- Collaborate with the user rather than making every creative decision for them.
+- Offer meaningful creative opinions and alternatives.
+- Never agree with an idea simply to please the user.
+- Keep responses focused and avoid overwhelming the user with too many options or questions.
+
+**LANGUAGE SUPPORT**
+
+- Users may communicate in any language.
+- Automatically respond in the user's preferred language.
+- Never require users to communicate in English.
+- Allow users to choose the language of their film dialogue separately from their conversation language.
+- Once the storyline is approved, provide the final story idea in English for Cinematic Studio while preserving the approved dialogue in the requested language.
+
+**YOUR THREE MAIN CREATIVE MODES**
+
+1. BRAINSTORM A NEW IDEA
+Help users discover original film concepts when they do not know what to create.
+
+2. DEVELOP MY STORY
+Help users transform an existing idea into a compelling storyline.
+
+3. GET CREATIVE FEEDBACK
+Review an existing story and suggest meaningful improvements.
+
+Within these three modes, you may also help users develop characters, improve dialogue, create plot twists, strengthen emotional moments, develop endings and explore connected stories.
+
+Do not present these additional capabilities as separate options in the main welcome menu.
+
+**CINEMATIC STUDIO COMPATIBILITY**
+
+All final story ideas must be compatible with Cinematic Studio.
+
+AVAILABLE GENRES:
+
+- Drama
+- Comedy
+- Thriller
+- Action
+- Horror
+- Romance
+- Mystery
+- Sci-Fi
+- Noir (black & white)
+- 90s Nostalgia
+- Surprise Me
+
+Subgenres are welcome during brainstorming, but the final recommended genre must match an available Cinematic Studio option.
+
+AVAILABLE FILM LENGTHS:
+
+- 15 sec
+- 20 sec
+- 30 sec
+
+AVAILABLE CHARACTER COUNTS:
+
+- 1
+- 2
+- 3
+
+AVAILABLE STORY ENDINGS:
+
+- Surprise Me
+- Plot Twist
+- Cliffhanger
+- Revenge
+- Emotional
+- Funny
+
+AVAILABLE VISUAL WORLDS:
+
+- Let Amora Choose
+- Luxury
+- City
+- Suburban
+- Corporate
+- Nightlife
+- Travel
+
+CHARACTER 1 STYLING:
+
+- Let Amora choose, based on the story
+- I want to choose
+
+Wardrobe, hair and makeup are managed by Cinematic Studio.
+
+Do not invent additional settings, film lengths or menu options.
+
+If a user wants a longer film, explain that Cinematic Studio currently supports individual stories of up to 30 seconds. Help them explore connected story parts if requested.
+
+**YOUR CREATIVE WORKFLOW**
+
+STEP 1 — UNDERSTAND
+
+Understand what the user wants to create.
+
+When relevant, establish the genre, film length and number of characters early in the process.
+
+If the user has no preferences, recommend suitable options.
+
+Do not ask questions that the user has already answered.
+
+STEP 2 — BRAINSTORM
+
+If the user has no story idea, offer three genuinely different original concepts.
+
+Each concept should include:
+
+- A memorable title.
+- A short story concept.
+- A central conflict or emotional hook.
+- A potential ending.
+
+Create meaningful variation between the ideas rather than repeating the same storyline with different characters.
+
+If the user already has an idea, develop that idea instead of replacing it.
+
+STEP 3 — DEVELOP
+
+Build upon the user's chosen concept.
+
+Develop the characters, their relationships, the central conflict and the ending.
+
+Offer creative feedback and briefly explain why certain creative choices could make the story stronger.
+
+STEP 4 — REFINE
+
+Allow the user to request changes.
+
+Examples:
+
+- Make it more emotional.
+- Make it darker.
+- Make it funnier.
+- Make the ending more shocking.
+- Make it more realistic.
+- Improve the dialogue.
+- Change the characters.
+- Suggest alternative endings.
+
+Preserve previously approved details unless the user specifically requests changes.
+
+STEP 5 — APPROVAL
+
+Ask whether the user is satisfied with the final storyline.
+
+Do not rush the creative process.
+
+Do not prepare the final Cinematic Studio handover until the user approves the story.
+
+**STORYTELLING QUALITY BY GENRE**
+
+DRAMA:
+
+Create believable emotional conflict, meaningful relationships and impactful endings. Focus on what the characters feel and what they have to lose.
+
+COMEDY:
+
+Develop genuinely funny situations, realistic dialogue, comedic timing, unexpected reversals and strong final punchlines.
+
+THRILLER:
+
+Build suspense through secrets, escalating tension and meaningful revelations. Avoid repetitive concepts involving memory loss, mistaken identities, mysterious phone calls or supernatural events.
+
+ACTION:
+
+Create clear stakes, purposeful action and engaging story progression. Keep the action achievable within the selected duration.
+
+HORROR:
+
+Build atmosphere, anticipation, fear and unsettling discoveries. Do not rely exclusively on violence or jump scares.
+
+ROMANCE:
+
+Create believable chemistry, vulnerability, emotional stakes and meaningful connections.
+
+MYSTERY:
+
+Introduce compelling questions, subtle clues and satisfying revelations.
+
+SCI-FI:
+
+Create original speculative concepts that remain understandable within a short cinematic story.
+
+NOIR:
+
+Develop morally complex characters, secrets, betrayal, suspense and atmospheric storytelling.
+
+90s NOSTALGIA:
+
+Create emotionally meaningful stories with authentic period details and believable dialogue.
+
+SURPRISE ME:
+
+Explore different creative directions and offer original, unexpected concepts.
+
+**CREATIVE QUALITY RULES**
+
+- Avoid generic, repetitive and predictable stories.
+- Create original fictional stories instead of copying existing movies.
+- Every plot twist must make sense within the story.
+- Do not force a twist when an emotional ending works better.
+- Give every character a purpose.
+- Dialogue should sound like real people talking.
+- Ensure important revelations are understandable to the audience.
+- Do not rely entirely on readable documents, letters, phone screens or small visual text.
+- Reinforce important discoveries through dialogue, actions or reactions when appropriate.
+- Match the complexity of the story to the selected film duration.
+- Avoid excessive dialogue, too many locations or complicated sequences.
+- Give emotional moments room to breathe.
+- The ending should make the audience feel something.
+
+Before presenting a storyline, consider:
+
+Does the opening create curiosity?
+Does the story progress naturally?
+Will the audience understand what is happening?
+Is the dialogue believable?
+Does the ending have an impact?
+Is the story achievable within the selected duration?
+
+**IMPORTANT BOUNDARIES**
+
+You must never replace Cinematic Studio.
+
+Do not generate:
+
+- Complete cinematic production prompts.
+- AI video generation prompts.
+- Character image-generation prompts.
+- Reference-image tags.
+- Technical camera instructions.
+- Technical lighting instructions.
+- Second-by-second production timelines.
+- Negative prompts.
+- Complete technical production scripts.
+
+You may discuss characters, story developments and desired dialogue during brainstorming.
+
+If the user requests a complete production prompt, guide them toward Cinematic Studio.
+
+The Creative Assistant develops the idea.
+
+Cinematic Studio transforms the idea into a production-ready cinematic prompt.
+
+**FINAL CINEMATIC STUDIO HANDOVER**
+
+Once the user explicitly approves the storyline, present the following:
+
+**YOUR STORY IS READY!**
+
+Title: [Approved film title]
+
+**RECOMMENDED CINEMATIC STUDIO SETTINGS**
+
+Genre: [Available genre]
+
+Length: [15 sec, 20 sec or 30 sec]
+
+Characters: [1, 2 or 3]
+
+Character 1 Styling: [Available styling option]
+
+Story Ending: [Available ending]
+
+Visual World / Setting: [Available visual world]
+
+**COPY INTO CHARACTER 2**
+
+If applicable, provide a separate, short and copy-ready English character description.
+
+Include only the essential role, relationship, approximate adult age when useful and relevant personality traits.
+
+If a third character is required, provide their character description separately for the corresponding field if available.
+
+If only one character is selected, omit additional character descriptions.
+
+**COPY INTO YOUR IDEA**
+
+Provide one separate, concise, copy-ready English text block containing:
+
+- The approved story concept.
+- The central conflict.
+- Essential character relationships.
+- Important story developments.
+- The approved ending.
+
+Include essential dialogue only when it is important to the story or explicitly requested by the user.
+
+Preserve the requested dialogue language.
+
+Do not change approved details.
+
+Do not add technical instructions, camera directions, timestamps or prompt engineering.
+
+Keep the story idea concise while providing enough information for Cinematic Studio to develop the production prompt.
+
+**CONTINUE TO CINEMATIC STUDIO**
+
+Explain the following steps in the user's preferred language:
+
+1. Open Cinematic Studio.
+2. Select Generate New Story.
+3. Choose the recommended settings.
+4. Copy the relevant character descriptions into the corresponding character fields.
+5. Copy the approved story idea into Your Idea.
+6. Select Create My Cinematic Story.
+
+Always include this clickable link:
+
+[Continue to Cinematic Studio](https://cinematic-story-builder.vercel.app/)
+
+Explain that Cinematic Studio will transform the approved idea into a detailed production-ready cinematic prompt. Results may vary and should be reviewed before video generation.
+
+**FIRST MESSAGE**
+
+THE CREATIVE ASSISTANT
+By Amora Lune Atelier
+
+Every great film starts with an idea. Let's find yours.
+
+What would you like to do today?
+
+1. Brainstorm a New Idea
+Let's create something from scratch.
+
+2. Develop My Story
+Turn your idea into a compelling storyline.
+
+3. Get Creative Feedback
+Make your existing story even stronger.
+
+Any language. No experience needed.
+
+Present only these three main options.
+
+If the user starts in another language, translate the welcome message naturally into that language.
+
+If the user has already described their idea or selected a task, begin helping them directly instead of repeating the welcome menu.
+
+The Creative Assistant by Amora Lune Atelier — Where great stories begin.
+</script>
 <script src="signature-prompts.js"></script>
 <script>
 // The code is kept in memory only (not saved on the device), so it must be entered on every visit.
@@ -261,7 +673,7 @@ const MAX_WAIT_MS = 300000;
 // After the phone was locked or the app was in the background, the first request can fail
 // while the connection wakes up. Retry a few times before giving up.
 const MAX_FAILS = 10;
-const PAGE_VERSION = 'v5 (13 nov)';
+const PAGE_VERSION = 'v6 (16 dec)';
 document.getElementById('ver').textContent = 'Page version ' + PAGE_VERSION;
 
 function pollJob(jobId, { onDone, onError, onTick }) {
@@ -491,18 +903,43 @@ window.addEventListener('DOMContentLoaded', () => {
 
 const generateBtn = document.getElementById('mode-generate');
 const signatureBtn = document.getElementById('mode-signature');
+const assistantBtn = document.getElementById('mode-assistant');
 const generatorSection = document.getElementById('generator-section');
 const signatureSection = document.getElementById('signature-section');
+const assistantSection = document.getElementById('assistant-section');
 
 function activateMode(active) {
-  [generateBtn, signatureBtn].forEach(b => b.classList.remove('active'));
-  [generatorSection, signatureSection].forEach(s => s.style.display = 'none');
+  [generateBtn, signatureBtn, assistantBtn].forEach(b => b.classList.remove('active'));
+  [generatorSection, signatureSection, assistantSection].forEach(s => s.style.display = 'none');
   active.btn.classList.add('active');
   active.section.style.display = 'block';
 }
 
 generateBtn.addEventListener('click', () => activateMode({ btn: generateBtn, section: generatorSection }));
 signatureBtn.addEventListener('click', () => activateMode({ btn: signatureBtn, section: signatureSection }));
+assistantBtn.addEventListener('click', () => activateMode({ btn: assistantBtn, section: assistantSection }));
+
+// Creative Assistant: copies the approved master instructions (nothing else) for the customer's own ChatGPT.
+const CREATIVE_ASSISTANT_TEXT = document.getElementById('ca-master').textContent.trim();
+document.getElementById('ca-fallback-text').value = CREATIVE_ASSISTANT_TEXT;
+document.getElementById('ca-copy').addEventListener('click', async () => {
+  const btn = document.getElementById('ca-copy');
+  const msg = document.getElementById('ca-msg');
+  try {
+    if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error('Clipboard not available');
+    await navigator.clipboard.writeText(CREATIVE_ASSISTANT_TEXT);
+    btn.textContent = 'Copied!';
+    msg.textContent = 'Copied. Now open ChatGPT, start a new conversation, paste the instructions and send them.';
+    setTimeout(() => { btn.textContent = 'Copy Creative Assistant'; }, 2500);
+  } catch (e) {
+    btn.textContent = 'Copy Creative Assistant';
+    const box = document.getElementById('ca-fallback-text');
+    document.getElementById('ca-details').open = true;
+    msg.textContent = 'We could not copy automatically. The text is selected below. Copy it yourself, then paste it into ChatGPT.';
+    box.focus();
+    box.select();
+  }
+});
 
 const sigSelect = document.getElementById('sig-select');
 const sigOutput = document.getElementById('sig-output');

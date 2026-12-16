@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cinematic Studio · Share &amp; Earn 50%</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--gold:#c9a35a;--cream:#f7f0e4;--ox:#6e1423}
+html{background:#3a0a14}
+body{min-height:100vh;font-family:Jost,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--cream);background:linear-gradient(180deg,#5a0f1c 0%,#4a0b17 50%,#3a0a14 100%);padding:28px max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px));line-height:1.55}
+.card{max-width:640px;margin:0 auto;border:1px solid rgba(201,163,90,.55);border-radius:36px;padding:40px 26px 34px;background:linear-gradient(160deg,rgba(110,20,35,.55),rgba(58,10,20,.6))}
+.eyebrow{text-align:center;font-size:.8rem;letter-spacing:.34em;text-transform:uppercase;color:var(--gold)}
+h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;text-align:center;font-size:clamp(2.3rem,9vw,3.4rem);line-height:1.08;margin-top:16px;text-wrap:balance}
+h1 em{color:var(--gold);font-style:italic}
+.lead{text-align:center;font-size:1.05rem;opacity:.9;margin:18px auto 0;max-width:30em}
+h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;color:var(--gold);font-size:1.9rem;margin:38px 0 12px}
+.steps{list-style:none}
+.steps li{display:flex;gap:16px;align-items:flex-start;padding:16px 0;border-bottom:1px solid rgba(247,240,228,.14);font-size:1.05rem}
+.steps li:last-child{border-bottom:0}
+.n{flex:none;width:36px;height:36px;border-radius:50%;background:var(--gold);color:#4a0b17;font-weight:600;display:flex;align-items:center;justify-content:center}
+.steps div{min-width:0;flex:1}
+.link{display:block;margin-top:14px;padding:14px 16px;border:1px dashed rgba(201,163,90,.7);border-radius:16px;background:rgba(30,5,10,.55);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.78rem;word-break:break-all;color:var(--cream)}
+.btn{display:block;width:100%;margin-top:14px;padding:16px;border:0;border-radius:40px;background:var(--gold);color:#3a0a14;font:600 1rem Jost,sans-serif;letter-spacing:.04em;cursor:pointer}
+.msg{min-height:1.3em;margin-top:8px;font-size:.85rem;color:var(--gold);text-align:center}
+p.t{font-size:1.05rem;opacity:.92}
+.note{margin-top:28px;padding:20px;border:1px solid rgba(201,163,90,.4);border-radius:22px;background:rgba(30,5,10,.4);font-size:1rem}
+.end{font-family:"Cormorant Garamond",Georgia,serif;text-align:center;font-size:1.8rem;color:var(--cream);margin-top:34px}
+.foot{max-width:640px;margin:26px auto 0;text-align:center;font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);opacity:.85}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="eyebrow">Share &amp; Earn</div>
+  <h1>Earn <em>50%</em> commission</h1>
+  <p class="lead">Love Cinematic Studio? Share it with your audience and earn 50% commission on qualifying sales!</p>
+  <p class="lead" style="font-size:.95rem;opacity:.75;margin-top:12px">Cinematic Studio turns a story idea into one complete cinematic AI film prompt. With Signature Prompts, a Creative Assistant and a beginner-friendly Starter Guide.</p>
+
+  <h2>How to get started</h2>
+  <ol class="steps">
+    <li><span class="n">1</span><div>Log in to your Beacons account.</div></li>
+    <li><span class="n">2</span><div>Go to your Store and select <b>Add Product</b>.</div></li>
+    <li><span class="n">3</span><div>Choose <b>External Link</b>.</div></li>
+    <li><span class="n">4</span><div>Copy and paste our official Cinematic Studio 50% Affiliate Link:
+      <span class="link" id="aff">https://shop.beacons.ai/itsamoralune/1648276e-03e7-47f8-aa68-0d78212b5811?affiliateLinkId=bd60f7c1-f6e7-4559-830f-dd5fa1f4c749</span>
+      <button class="btn" id="copy" type="button">Copy affiliate link</button>
+      <div class="msg" id="msg" role="status"></div></div></li>
+    <li><span class="n">5</span><div>Add Cinematic Studio to your Beacons Store Block.</div></li>
+    <li><span class="n">6</span><div>Share your Beacons page with your audience!</div></li>
+  </ol>
+
+  <h2>How do you get paid?</h2>
+  <p class="t">Beacons tracks qualifying affiliate purchases. Once your earnings are available, visit <b>Payouts → Cash Out</b> to withdraw your commission.</p>
+
+  <div class="note"><b>Important:</b> use the official affiliate link above, not the regular Cinematic Studio website or Payhip link. Always disclose your affiliate relationship when promoting. Only share what is true: no promises about views, followers or income.</div>
+
+  <div class="end">Happy sharing &amp; earning! ♥</div>
+</main>
+<div class="foot">Amora Lune Atelier · Cinematic Studio</div>
+<script>
+(function(){
+var btn=document.getElementById('copy'),msg=document.getElementById('msg'),el=document.getElementById('aff');
+function sel(){try{var r=document.createRange();r.selectNodeContents(el);var s=window.getSelection();s.removeAllRanges();s.addRange(r);}catch(e){}}
+btn.addEventListener('click',function(){
+  var t=el.textContent.trim();
+  var ok=function(){msg.textContent='Copied!';};
+  var fail=function(){sel();msg.textContent='Select the link and copy it.';};
+  try{ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,fail);} else fail(); }catch(e){fail();}
+});
+})();
+</script>
+</body>
+</html>
